@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:">
+<title>Xfiy mini</title>
+<style>
+:root{--radius:12px;--accent:#e4f222;--on-accent:#08090a;--void:#08090a;--carbon:#0f1011;--obsidian:#161718;--graphite:#23252a;--smoke:#383b3f;--fog:#8a8f98;--mist:#d0d6e0;--paper:#fff;--h1:rgba(255,255,255,.05);--h2:rgba(255,255,255,.08)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:transparent;overflow:hidden;user-select:none;
+  font:400 13px/1.4 'Inter Variable',Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"cv01","ss03","zero";letter-spacing:-.011em;color:var(--mist)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{width:16px;height:16px;fill:currentColor;display:block}
+svg.s{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.box{position:relative;height:100%;background:var(--carbon);border:1px solid var(--graphite);border-radius:var(--radius);overflow:hidden;-webkit-app-region:drag}
+.glow{position:absolute;inset:0;pointer-events:none}
+.glow i{position:absolute;width:260px;height:260px;top:-170px;will-change:transform}
+.glow i:nth-child(1){left:-40px;animation:a 14s ease-in-out infinite alternate}
+.glow i:nth-child(2){left:110px;animation:b 19s ease-in-out infinite alternate}
+.glow i:nth-child(3){left:250px;animation:a 23s ease-in-out infinite alternate-reverse}
+.glow b{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 65%);filter:blur(34px);--e:0;
+  transform:scale(calc(.7 + var(--e)*1.1));opacity:calc(.3 + var(--e)*.6)}
+@keyframes a{from{transform:translate(0,0)}to{transform:translate(120px,40px)}}
+@keyframes b{from{transform:translate(0,0)}to{transform:translate(-110px,30px)}}
+canvas{position:absolute;left:0;bottom:0;width:100%;height:70px;pointer-events:none}
+.in{position:relative;height:100%;padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;gap:12px;align-items:center}
+.cov{width:64px;height:64px;flex:none;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 28%,var(--obsidian)),var(--obsidian));
+  display:grid;place-items:center;font-size:24px;font-weight:590;color:var(--accent);overflow:hidden;border:1px solid var(--graphite);border-radius:6px}
+.cov img{width:100%;height:100%;object-fit:cover}
+.txt{min-width:0;flex:1}
+.txt b{display:block;color:var(--paper);font-weight:590;font-size:15px;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txt span{display:block;color:var(--fog);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wc{display:flex;align-self:flex-start;gap:2px;-webkit-app-region:no-drag}
+.ib{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:var(--fog)}
+.ib:hover{background:var(--h2);color:var(--paper)}
+.seek{display:flex;align-items:center;gap:8px;font:11px 'Berkeley Mono','JetBrains Mono',ui-monospace,Consolas,monospace;color:var(--fog);-webkit-app-region:no-drag}
+.bar{flex:1;height:14px;display:flex;align-items:center;cursor:pointer}
+.bar div{position:relative;width:100%;height:3px;background:var(--graphite);border-radius:9999px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:9999px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.row{display:flex;justify-content:center;gap:10px;align-items:center;-webkit-app-region:no-drag}
+.pp{width:38px;height:38px;border-radius:9999px;background:var(--paper);color:var(--void);display:grid;place-items:center}
+.pp:hover{filter:brightness(.9)}
+.row .ib{width:32px;height:32px}
+</style></head><body>
+<div class="box">
+  <div class="glow"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <canvas id="v"></canvas>
+  <div class="in">
+    <div class="top">
+      <div class="cov" id="cov">♪</div>
+      <div class="txt"><b id="t">Ничего не играет</b><span id="a">Xfiy</span></div>
+      <div class="wc">
+        <button class="ib" id="op" title="Открыть окно"><svg class="s" viewBox="0 0 16 16"><path d="M9 3h4v4M13 3L8 8M7 4H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V9"/></svg></button>
+        <button class="ib" id="cl" title="Закрыть"><svg class="s" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+    </div>
+    <div class="seek"><span id="c">0:00</span><div class="bar" id="bar"><div><i id="fill" style="width:0"></i></div></div><span id="d">0:00</span></div>
+    <div class="row">
+      <button class="ib" id="pv"><svg viewBox="0 0 16 16"><path d="M3 3h1.6v10H3zM13 3.2v9.6a.4.4 0 0 1-.62.33L5.6 8.33a.4.4 0 0 1 0-.66l6.78-4.8a.4.4 0 0 1 .62.33z"/></svg></button>
+      <button class="pp" id="pp"></button>
+      <button class="ib" id="nx"><svg viewBox="0 0 16 16"><path d="M11.4 3H13v10h-1.6zM3 3.2v9.6a.4.4 0 0 0 .62.33l6.78-4.8a.4.4 0 0 0 0-.66L3.62 2.87A.4.4 0 0 0 3 3.2z"/></svg></button>
+    </div>
+  </div>
+</div>
+<script>
+const P='<svg viewBox="0 0 16 16"><path d="M4.5 2.8v10.4a.5.5 0 0 0 .77.42l8.1-5.2a.5.5 0 0 0 0-.84l-8.1-5.2a.5.5 0 0 0-.77.42z"/></svg>',
+Z='<svg viewBox="0 0 16 16"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>';
+const $=s=>document.querySelector(s), fmt=s=>!isFinite(s)||!s?'0:00':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+let st=null, lastArt='\u0000';
+function set(s){ if(!s)return; st=s;
+  $('#t').textContent=s.title; $('#a').textContent=s.artist||'Xfiy';
+  $('#pp').innerHTML=s.playing?Z:P;
+  $('#fill').style.width=(s.dur?s.pos/s.dur*100:0)+'%'; $('#c').textContent=fmt(s.pos); $('#d').textContent=fmt(s.dur);
+  const key=(s.art||'')+'|'+s.title;
+  if(key!==lastArt){ lastArt=key; const cv=$('#cov'); cv.textContent=''; if(s.art){const im=new Image(); im.src=s.art; cv.append(im);} else cv.textContent=(s.title||'?').trim().charAt(0).toUpperCase()||'♪'; }
+  const r=document.documentElement.style; r.setProperty('--radius',(s.radius??12)+'px'); r.setProperty('--accent',s.accent); r.setProperty('--on-accent',s.onAccent||'#08090a');
+  Object.entries(s.vars||{}).forEach(([k,v])=>r.setProperty('--'+k,v));
+}
+api.getPlayer().then(set); api.onPlayer(set);
+// ---- spectrum + glow, driven by main window analyser
+let target=new Array(24).fill(0), cur=new Array(24).fill(0), bass=0, lastMsg=0, gb=[0,0,0];
+api.onViz(v=>{ lastMsg=performance.now(); target=v.l&&v.l.length?v.l:new Array(24).fill(0); bass=v.b||0; });
+const cv=$('#v'), g=cv.getContext('2d');
+function size(){ cv.width=cv.clientWidth*devicePixelRatio; cv.height=cv.clientHeight*devicePixelRatio; } size(); addEventListener('resize',size);
+(function loop(){
+  requestAnimationFrame(loop);
+  const stale=performance.now()-lastMsg>350;
+  const w=cv.width,h=cv.height,N=24,bw=w/N,acc=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+  g.clearRect(0,0,w,h);
+  const grad=g.createLinearGradient(0,h,0,0); grad.addColorStop(0,acc+'aa'); grad.addColorStop(1,acc+'00'); g.fillStyle=grad;
+  for(let i=0;i<N;i++){ const t=stale?0:(target[i]||0); cur[i]+=(t-cur[i])*(t>cur[i]?.5:.12);
+    const bh=Math.max(2,cur[i]*cur[i]*h*1.1); g.fillRect(i*bw+2,h-bh,bw-4,bh); }
+  const tb=stale?0:bass, bands=[tb, (cur[3]+cur[5])/2*1.1, (cur[12]+cur[16])/2*1.8];
+  document.querySelectorAll('.glow b').forEach((b,i)=>{ gb[i]+=(bands[i]-gb[i])*(bands[i]>gb[i]?.45:.08); b.style.setProperty('--e',Math.min(1,gb[i]*1.5).toFixed(3)); });
+})();
+$('#pp').onclick=()=>api.cmd('playpause'); $('#nx').onclick=()=>api.cmd('next'); $('#pv').onclick=()=>api.cmd('prev');
+$('#cl').onclick=()=>api.win('close'); $('#op').onclick=()=>api.win('main');
+$('#bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();api.cmd('seek',(e.clientX-r.left)/r.width)};
+</script></body></html>

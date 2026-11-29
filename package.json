@@ -1,0 +1,25 @@
+{
+  "name": "xfiy",
+  "version": "1.0.0",
+  "description": "Xfiy — portable customizable music player",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "dist:linux": "electron-builder --linux AppImage",
+    "dist:mac": "electron-builder --mac dir"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "app.xfiy",
+    "productName": "Xfiy",
+    "files": ["main.js", "preload.js", "renderer/**", "build/icon.png"],
+    "directories": { "buildResources": "build" },
+    "win": { "target": "portable", "icon": "build/icon.ico" },
+    "portable": { "artifactName": "Xfiy-portable.exe" },
+    "linux": { "target": "AppImage" }
+  }
+}
